@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Профориентационный тест для абитуриентов факультета истории, теологии и международных отношений ОмГУ им. Ф. М. Достоевского.">
+  <meta name="theme-color" content="#f04b0a">
+  <title>Ваше направление — профориентационный тест ОмГУ</title>
+  <link rel="icon" type="image/webp" href="logo-d.webp">
+  <link rel="stylesheet" href="style.css">
+  <!-- Обычные скрипты работают и при открытии index.html с компьютера. -->
+  <script src="questions.js" defer></script>
+  <script src="profiles.js" defer></script>
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Перейти к содержанию</a>
+  <header class="site-header shell">
+    <div class="brand" aria-label="ОмГУ имени Ф. М. Достоевского">
+      <span class="brand-mark" aria-hidden="true"><img class="brand-logo" src="logo-d.webp" width="200" height="200" alt=""></span>
+      <span class="brand-text">Омский государственный университет<br>им. Ф. М. Достоевского<span>Факультет истории, теологии<br>и международных отношений</span></span>
+    </div>
+    <span class="project-label">Учебный проект</span>
+  </header>
+
+  <main id="main" class="shell" tabindex="-1">
+    <noscript><p class="notice">Для прохождения теста включите JavaScript в настройках браузера.</p></noscript>
+    <p id="load-error" class="notice" role="alert" hidden></p>
+
+    <section id="home-screen" aria-labelledby="home-title">
+      <div class="hero">
+        <div class="hero-copy">
+          <p class="eyebrow"><span class="status-dot" aria-hidden="true"></span> Абитуриентам ОмГУ</p>
+          <h1 id="home-title" tabindex="-1">У каждого интереса<br>есть <em>направление.</em></h1>
+          <p class="hero-description">История, культура, общество или помощь людям? Узнайте, какие направления факультета ближе вашим интересам.</p>
+          <button id="start-button" class="button primary" type="button" disabled>Начать тест <span aria-hidden="true">↗</span></button>
+          <p class="small-text hero-note">45 вопросов. Один ответ на каждый.<br>Без регистрации и ввода личных данных.</p>
+        </div>
+        <aside class="hero-art" aria-label="45 вопросов, 8 направлений, ваш выбор">
+          <div class="art-top"><span>Карта ваших интересов</span><span aria-hidden="true">01 — 08</span></div>
+          <svg class="compass" viewBox="0 0 320 320" fill="none" aria-hidden="true">
+            <circle cx="160" cy="160" r="130" stroke="currentColor" stroke-opacity=".22"/>
+            <circle cx="160" cy="160" r="95" stroke="currentColor" stroke-opacity=".22"/>
+            <path d="M160 12v296M12 160h296M55 55l210 210M55 265 265 55" stroke="currentColor" stroke-opacity=".22"/>
+            <path d="m160 56 24 80 80 24-80 24-24 80-24-80-80-24 80-24Z" fill="#f04b0a"/>
+            <path d="m160 56 24 80-24 24Z" fill="#ffffff"/>
+            <path d="m160 160 24 24-24 80Z" fill="#ffab83"/>
+            <circle cx="160" cy="160" r="9" fill="#171717"/>
+            <circle cx="160" cy="30" r="5" fill="#ffffff"/>
+            <circle cx="290" cy="160" r="5" fill="#ffffff"/>
+            <circle cx="160" cy="290" r="5" fill="#ffffff"/>
+            <circle cx="30" cy="160" r="5" fill="#ffffff"/>
+            <circle cx="68" cy="68" r="5" fill="#f04b0a"/>
+            <circle cx="252" cy="68" r="5" fill="#f04b0a"/>
+            <circle cx="68" cy="252" r="5" fill="#f04b0a"/>
+            <circle cx="252" cy="252" r="5" fill="#f04b0a"/>
+          </svg>
+          <p class="art-caption">Разные пути.<br><em>Ваша точка отсчёта.</em></p>
+          <div class="art-bottom"><span><strong>45</strong> вопросов</span><span><strong>8</strong> направлений</span></div>
+        </aside>
+      </div>
+
+      <section class="how-section" aria-labelledby="how-title">
+        <div class="section-heading"><p class="eyebrow">Как это работает</p><h2 id="how-title">Начните с того, что вам интересно</h2></div>
+        <div class="steps">
+          <article><span class="step-number">01</span><h3>Выбирайте близкое</h3><p>Здесь нет правильных ответов. Важны ваши интересы и предпочтения.</p></article>
+          <article><span class="step-number">02</span><h3>Отвечайте в своём темпе</h3><p>Можно вернуться к любому предыдущему вопросу и изменить ответ.</p></article>
+          <article><span class="step-number">03</span><h3>Исследуйте результат</h3><p>Сравните восемь направлений и познакомьтесь с возможными профессиями.</p></article>
+        </div>
+      </section>
+
+      <section class="directions-section" aria-labelledby="directions-title">
+        <div class="section-heading"><p class="eyebrow">Куда могут привести интересы</p><h2 id="directions-title">Восемь направлений для знакомства</h2></div>
+        <div id="directions-list" class="directions-grid"></div>
+      </section>
+      <aside class="notice"><strong>Тест помогает сориентироваться.</strong> Он носит рекомендательный характер и не является профессиональной психологической диагностикой. Окончательный выбор специальности остаётся за вами.</aside>
+    </section>
+
+    <section id="quiz-screen" class="quiz-layout" aria-label="Прохождение теста" hidden>
+      <div class="quiz-top"><span class="eyebrow">Ваши интересы</span><span id="question-counter" class="small-text"></span></div>
+      <div class="progress-caption"><span id="answered-counter" role="status" aria-live="polite"></span><span id="progress-percent"></span></div>
+      <progress id="quiz-progress" max="45" value="0" aria-label="Количество отвеченных вопросов"></progress>
+      <p id="block-title" class="block-title"></p>
+      <form id="question-form">
+        <fieldset>
+          <legend id="question-title" tabindex="-1"></legend>
+          <p id="choice-hint" class="choice-hint">Выберите один вариант, который вам ближе.</p>
+          <div id="answers-list" class="answers-list"></div>
+        </fieldset>
+        <div class="quiz-navigation">
+          <button id="previous-button" class="button secondary" type="button">← Назад</button>
+          <button id="next-button" class="button primary" type="submit" disabled>Далее →</button>
+        </div>
+      </form>
+      <p class="small-text quiz-note">Ответ можно изменить. При перезагрузке страницы прохождение начнётся заново.</p>
+      <p id="quiz-error" class="notice" role="alert" hidden></p>
+    </section>
+
+    <section id="results-screen" class="results-layout" aria-labelledby="results-title" hidden>
+      <div class="results-heading"><p class="eyebrow">Ваша карта интересов</p><h1 id="results-title" tabindex="-1">Результаты теста</h1><p id="profile-type" class="result-type"></p><p id="profile-explanation" class="muted"></p></div>
+      <div id="recommendations" class="recommendations"></div>
+
+      <section class="chart-section" aria-labelledby="chart-title">
+        <div class="section-heading"><p class="eyebrow">Общая картина</p><h2 id="chart-title">Все восемь направлений</h2></div>
+        <p class="chart-explanation">Показатель — процент от максимального балла направления. Это не вероятность профессионального успеха; сумма процентов не равна 100 %.</p>
+        <div id="results-chart" class="results-chart" aria-label="Диаграмма результатов по восьми направлениям"></div>
+        <p class="small-text">Результаты упорядочены до округления. Для показа проценты округлены до одного знака после запятой.</p>
+      </section>
+
+      <aside class="notice"><strong>Выбор остаётся за вами.</strong> Тест носит рекомендательный характер. Он не заменяет консультацию с приёмной комиссией, преподавателями или специалистом по профориентации. Порог смешанного профиля в 10 процентных пунктов — условное правило проекта, а не научно подтверждённый критерий.</aside>
+      <div class="result-actions"><button id="restart-button" class="button primary" type="button">Пройти ещё раз ↗</button><button id="home-button" class="button secondary" type="button">На главную</button></div>
+    </section>
+  </main>
+
+  <footer class="site-footer shell"><span>ОмГУ им. Ф. М. Достоевского<br><span class="small-text">Учебный профориентационный проект</span></span><p class="small-text">Без сбора персональных данных.<br>Ответы не сохраняются после перезагрузки страницы.</p></footer>
+</body>
+</html>

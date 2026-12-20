@@ -1,0 +1,181 @@
+/* Цвета и размеры собраны здесь, чтобы оформление было легко менять. */
+:root {
+  --paper: #ffffff;
+  --white: #ffffff;
+  --ink: #171717;
+  --muted: #595959;
+  --orange: #f04b0a;
+  --orange-hover: #ff6a2a;
+  --orange-light: #ffb491;
+  --line: #e0e0e0;
+  --soft: #fff2eb;
+  --accent: #bd3500;
+  --radius: 18px;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { margin: 0; background: var(--paper); color: var(--ink); font-family: Arial, Helvetica, sans-serif; font-size: 16px; line-height: 1.6; }
+button, input { font: inherit; }
+button { cursor: pointer; }
+button:disabled { cursor: not-allowed; opacity: .48; }
+button, a, input, summary { -webkit-tap-highlight-color: transparent; }
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 5px; }
+[hidden] { display: none !important; }
+h1, h2, h3, p { margin-top: 0; }
+h1, h2 { font-family: Georgia, "Times New Roman", serif; font-weight: 400; line-height: 1.12; letter-spacing: -.035em; }
+h1 { font-size: clamp(2.6rem, 5vw, 4.7rem); margin-bottom: 24px; }
+h2 { font-size: clamp(1.9rem, 3vw, 2.65rem); margin-bottom: 0; }
+h3 { font-size: 1.08rem; line-height: 1.4; }
+em { font-weight: 400; }
+.shell { width: min(1160px, calc(100% - 64px)); margin-inline: auto; }
+.site-header { display: flex; align-items: center; justify-content: space-between; gap: 20px; padding-block: 27px; border-bottom: 1px solid var(--line); }
+.brand { display: flex; align-items: center; gap: 20px; }
+.brand-mark { position: relative; display: block; width: 80px; height: 72px; flex: 0 0 80px; overflow: hidden; }
+/* У исходного логотипа прозрачные поля. Показываем сам знак крупнее через CSS. */
+.brand-logo { position: absolute; width: 160px; height: 160px; max-width: none; top: 50%; left: 50%; transform: translate(-50%, -50%); }
+.brand-text { font-size: 12px; font-weight: 700; line-height: 1.4; }
+.brand-text > span { display: block; margin-top: 3px; color: var(--muted); font-weight: 400; }
+.project-label { font-size: 12px; border: 1px solid var(--line); border-radius: 30px; padding: 6px 12px; white-space: nowrap; }
+.hero { display: grid; grid-template-columns: 1.35fr 1fr; gap: 64px; padding-block: 65px 72px; align-items: center; }
+.eyebrow { font-size: 11px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; margin-bottom: 22px; }
+.status-dot { display: inline-block; width: 7px; height: 7px; background: var(--accent); border-radius: 50%; margin-right: 8px; }
+.hero h1 { margin-right: -15px; }
+.hero h1 em { color: #d13b00; }
+.hero-description { color: var(--muted); max-width: 470px; font-size: 17px; line-height: 1.75; margin-bottom: 30px; }
+.button { border: 1px solid transparent; min-height: 52px; border-radius: 8px; padding: 13px 24px; font-size: 14px; font-weight: 700; transition: background .15s, border-color .15s; }
+.primary { color: var(--ink); background: var(--orange); }
+.primary:hover:enabled { background: var(--orange-hover); }
+.secondary { color: var(--ink); border-color: var(--line); background: transparent; }
+.secondary:hover:enabled { background: var(--soft); border-color: var(--orange); }
+#start-button { display: inline-flex; align-items: center; gap: 54px; }
+#start-button > span { font-size: 23px; line-height: 1; font-weight: 400; }
+.small-text { font-size: 12px; line-height: 1.6; color: var(--muted); }
+.hero-note { margin: 16px 0 0; }
+.hero-art { position: relative; overflow: hidden; border-radius: 140px 140px 16px 16px; background: var(--ink); color: var(--white); min-height: 465px; padding: 40px 30px 26px; display: flex; flex-direction: column; }
+.art-top { display: flex; justify-content: space-between; gap: 10px; font-size: 9px; letter-spacing: .09em; text-transform: uppercase; padding: 9px 15px 0; }
+.compass { display: block; width: min(100%, 300px); margin: 4px auto -17px; }
+.art-caption { font: 29px/1.15 Georgia, serif; text-align: center; color: var(--white); margin-bottom: 24px; }
+.art-caption em { color: var(--orange-light); }
+.art-bottom { margin-top: auto; display: flex; gap: 20px; justify-content: center; border-top: 1px solid #ffffff30; padding-top: 18px; font-size: 11px; }
+.art-bottom > span + span { border-left: 1px solid #ffffff30; padding-left: 20px; }
+.art-bottom strong { font-size: 19px; margin-right: 5px; }
+.how-section { border-top: 1px solid var(--line); padding-block: 44px 54px; }
+.section-heading { margin-bottom: 30px; }
+.section-heading .eyebrow { color: var(--accent); margin-bottom: 12px; }
+.steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 36px; }
+.steps article { border-top: 1px solid var(--line); padding-top: 18px; }
+.step-number { color: var(--accent); font: italic 22px Georgia, serif; display: block; margin-bottom: 14px; }
+.steps h3 { margin-bottom: 8px; }
+.steps p { font-size: 14px; color: var(--muted); max-width: 310px; margin-bottom: 0; }
+.directions-section { padding-block: 32px 46px; }
+.directions-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; }
+.direction-card { padding: 18px 22px; background: var(--white); border: 1px solid var(--line); border-radius: 10px; }
+.direction-card summary { cursor: pointer; font-size: 14px; font-weight: 700; padding-block: 2px; }
+.direction-card p { margin: 16px 0 0; font-size: 14px; color: var(--muted); }
+.direction-card .career-text { color: var(--ink); }
+.notice { background: var(--soft); border-left: 3px solid var(--orange); padding: 20px 24px; font-size: 13px; line-height: 1.8; margin-block: 10px 24px; }
+.site-footer { display: flex; justify-content: space-between; align-items: start; gap: 30px; margin-top: 52px; padding-block: 26px; border-top: 1px solid var(--line); font-size: 13px; }
+.site-footer p { text-align: right; margin-bottom: 0; }
+.skip-link { position: absolute; top: -100px; left: 20px; z-index: 5; padding: 10px; color: var(--ink); background: var(--orange); }
+.skip-link:focus { top: 10px; }
+
+/* Экран вопроса. Варианты — обычные радиокнопки с большими подписями. */
+.quiz-layout { max-width: 800px; margin: 46px auto 80px; }
+.quiz-top, .progress-caption { display: flex; justify-content: space-between; gap: 12px; align-items: center; }
+.quiz-top .eyebrow { margin-bottom: 0; }
+.progress-caption { font-size: 12px; color: var(--muted); margin-top: 20px; margin-bottom: 9px; }
+progress { display: block; width: 100%; height: 5px; border: 0; border-radius: 8px; overflow: hidden; background: var(--line); color: var(--orange); accent-color: var(--orange); }
+progress::-webkit-progress-bar { background: var(--line); }
+progress::-webkit-progress-value { background: var(--orange); }
+progress::-moz-progress-bar { background: var(--orange); }
+.block-title { color: var(--accent); font-size: 12px; margin-block: 35px 16px; }
+fieldset { border: 0; padding: 0; margin: 0; min-width: 0; }
+legend { padding: 0; font: 400 clamp(1.6rem, 3vw, 2.3rem)/1.25 Georgia, serif; letter-spacing: -.02em; width: 100%; }
+.choice-hint { font-size: 13px; color: var(--muted); margin-block: 16px 24px; }
+.answers-list { display: grid; gap: 12px; }
+.answer { position: relative; display: flex; align-items: center; gap: 16px; background: var(--white); border: 1px solid var(--line); border-radius: 10px; padding: 19px 22px; cursor: pointer; font-size: 15px; line-height: 1.55; }
+.answer:hover { border-color: var(--orange); background: #fffaf7; }
+.answer.is-selected { background: #fff2eb; border-color: var(--orange); }
+.answer:focus-within { outline: 3px solid var(--accent); outline-offset: 3px; }
+.answer input { width: 19px; height: 19px; flex: 0 0 19px; margin: 0; accent-color: var(--orange); }
+.answer input:focus-visible { outline: none; }
+.quiz-navigation { display: flex; justify-content: space-between; gap: 16px; margin-top: 28px; }
+.quiz-navigation .button { min-width: 125px; }
+.quiz-note { text-align: center; margin-top: 24px; }
+
+/* Результаты: текст остаётся доступным даже без цветных полос диаграммы. */
+.results-layout { max-width: 930px; margin: 52px auto 60px; }
+.results-heading h1 { font-size: clamp(2.5rem, 4vw, 3.6rem); margin-bottom: 20px; }
+.results-heading .eyebrow { color: var(--accent); }
+.result-type { font-size: 20px; font-weight: 700; margin-bottom: 8px; }
+.muted { color: var(--muted); font-size: 14px; }
+.recommendations { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; margin-block: 28px 46px; }
+.recommendation { background: var(--white); padding: 26px; border: 1px solid var(--line); border-radius: var(--radius); }
+.recommendation:first-child { border-top: 4px solid var(--orange); }
+.recommendation h2 { font-size: 25px; letter-spacing: -.02em; line-height: 1.2; margin-bottom: 15px; }
+.recommendation p { font-size: 14px; }
+.recommendation .recommendation-label { color: var(--accent); font-size: 11px; font-weight: 700; margin-bottom: 12px; }
+.recommendation .score-text { color: var(--accent); font-weight: 700; margin-bottom: 0; }
+.career-text { color: var(--muted); }
+.chart-section { background: var(--white); border: 1px solid var(--line); border-radius: var(--radius); padding: 32px; margin-bottom: 28px; }
+.chart-section h2 { font-size: 32px; }
+.chart-explanation { color: var(--muted); font-size: 13px; max-width: 690px; }
+.chart-row { margin-bottom: 22px; }
+.chart-label { display: flex; gap: 18px; align-items: baseline; justify-content: space-between; margin-bottom: 7px; }
+.chart-label h3 { font-size: 14px; font-weight: 400; margin: 0; }
+.chart-value { font-size: 15px; font-weight: 700; white-space: nowrap; }
+.bar-track { height: 10px; border-radius: 6px; background: var(--soft); overflow: hidden; }
+.bar-fill { height: 100%; border-radius: 6px; background: #666666; }
+.chart-row.recommended .bar-fill { background: var(--orange); }
+.chart-score { margin-top: 5px; margin-bottom: 0; font-size: 11px; color: var(--muted); }
+.result-actions { display: flex; gap: 14px; flex-wrap: wrap; margin-top: 28px; }
+
+@media (max-width: 850px) {
+  .shell { width: calc(100% - 40px); }
+  .hero { gap: 32px; padding-block: 48px; }
+  .hero-art { min-height: 390px; padding-inline: 20px; }
+  .art-top { font-size: 8px; }
+  .art-caption { font-size: 24px; }
+  .steps { gap: 20px; }
+}
+@media (max-width: 620px) {
+  .shell { width: calc(100% - 36px); }
+  .site-header { padding-block: 19px; }
+  .brand { gap: 12px; }
+  .brand-mark { width: 54px; height: 50px; flex-basis: 54px; }
+  .brand-logo { width: 116px; height: 116px; }
+  .brand-text { font-size: 10px; }
+  .project-label { display: none; }
+  .hero { grid-template-columns: 1fr; gap: 35px; padding-block: 40px; }
+  .hero h1 { font-size: 43px; margin-right: 0; }
+  .hero-description { font-size: 15px; }
+  .hero-art { min-height: 0; max-width: 400px; width: 100%; margin-inline: auto; border-radius: 120px 120px 16px 16px; }
+  .compass { width: 220px; }
+  .art-top { padding-inline: 16px; }
+  .hero .eyebrow { margin-bottom: 20px; }
+  .steps, .directions-grid, .recommendations { grid-template-columns: 1fr; }
+  .steps { gap: 26px; }
+  .steps p { max-width: none; }
+  .section-heading { margin-bottom: 24px; }
+  .how-section { padding-block: 34px; }
+  .notice { padding: 16px 18px; font-size: 12px; }
+  .site-footer { margin-top: 30px; flex-direction: column; gap: 14px; padding-block: 22px; }
+  .site-footer p { text-align: left; }
+  .quiz-layout { margin-block: 30px 45px; }
+  .block-title { margin-top: 28px; }
+  legend { font-size: 26px; }
+  .answer { font-size: 14px; padding: 17px 15px; gap: 12px; }
+  .quiz-navigation .button { min-width: 0; padding-inline: 18px; }
+  .quiz-note { text-align: left; }
+  .results-layout { margin-top: 35px; }
+  .recommendations { gap: 12px; }
+  .chart-section { padding: 23px 18px; }
+  .chart-section h2 { font-size: 29px; }
+  .chart-label { gap: 12px; }
+  .chart-label h3 { font-size: 13px; }
+  .chart-value { font-size: 14px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  * { transition: none !important; }
+}
